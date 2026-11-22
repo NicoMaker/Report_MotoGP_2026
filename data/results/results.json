@@ -3138,7 +3138,7 @@
           "number": "37",
           "position": "1",
           "positionText": "1",
-          "points": "0",
+          "points": "25",
           "Driver": {
             "driverId": "pedro_acosta",
             "permanentNumber": "37",
@@ -3166,7 +3166,7 @@
           "number": "25",
           "position": "2",
           "positionText": "2",
-          "points": "0",
+          "points": "20",
           "Driver": {
             "driverId": "raul_fernandez",
             "permanentNumber": "25",
@@ -3194,7 +3194,7 @@
           "number": "89",
           "position": "3",
           "positionText": "3",
-          "points": "0",
+          "points": "16",
           "Driver": {
             "driverId": "jorge_martin",
             "permanentNumber": "89",
@@ -3222,7 +3222,7 @@
           "number": "49",
           "position": "4",
           "positionText": "4",
-          "points": "0",
+          "points": "13",
           "Driver": {
             "driverId": "fabio_di_giannantonio",
             "permanentNumber": "49",
@@ -3250,7 +3250,7 @@
           "number": "5",
           "position": "5",
           "positionText": "5",
-          "points": "0",
+          "points": "11",
           "Driver": {
             "driverId": "johann_zarco",
             "permanentNumber": "5",
@@ -3278,7 +3278,7 @@
           "number": "21",
           "position": "6",
           "positionText": "6",
-          "points": "0",
+          "points": "10",
           "Driver": {
             "driverId": "franco_morbidelli",
             "permanentNumber": "21",
@@ -3306,7 +3306,7 @@
           "number": "36",
           "position": "7",
           "positionText": "7",
-          "points": "0",
+          "points": "9",
           "Driver": {
             "driverId": "joan_mir",
             "permanentNumber": "36",
@@ -3334,7 +3334,7 @@
           "number": "54",
           "position": "8",
           "positionText": "8",
-          "points": "0",
+          "points": "8",
           "Driver": {
             "driverId": "fermin_aldeguer",
             "permanentNumber": "54",
@@ -3362,7 +3362,7 @@
           "number": "10",
           "position": "9",
           "positionText": "9",
-          "points": "0",
+          "points": "7",
           "Driver": {
             "driverId": "luca_marini",
             "permanentNumber": "10",
@@ -3390,7 +3390,7 @@
           "number": "63",
           "position": "10",
           "positionText": "10",
-          "points": "0",
+          "points": "6",
           "Driver": {
             "driverId": "francesco_bagnaia",
             "permanentNumber": "63",
@@ -3418,7 +3418,7 @@
           "number": "79",
           "position": "11",
           "positionText": "11",
-          "points": "0",
+          "points": "5",
           "Driver": {
             "driverId": "ai_ogura",
             "permanentNumber": "79",
@@ -3446,7 +3446,7 @@
           "number": "72",
           "position": "12",
           "positionText": "12",
-          "points": "0",
+          "points": "4",
           "Driver": {
             "driverId": "marco_bezzecchi",
             "permanentNumber": "72",
@@ -3474,7 +3474,7 @@
           "number": "20",
           "position": "13",
           "positionText": "13",
-          "points": "0",
+          "points": "3",
           "Driver": {
             "driverId": "fabio_quartararo",
             "permanentNumber": "20",
@@ -3502,7 +3502,7 @@
           "number": "11",
           "position": "14",
           "positionText": "14",
-          "points": "0",
+          "points": "2",
           "Driver": {
             "driverId": "diogo_moreira",
             "permanentNumber": "11",
@@ -3530,7 +3530,7 @@
           "number": "12",
           "position": "15",
           "positionText": "15",
-          "points": "0",
+          "points": "1",
           "Driver": {
             "driverId": "maverick_vinales",
             "permanentNumber": "12",

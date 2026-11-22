@@ -67,6 +67,29 @@
     );
     return o;
   };
+  // Punti ufficiali MotoGP: gara 25-20-16-13-11-10-9-8-7-6-5-4-3-2-1, sprint 12-9-7-6-5-4-3-2-1
+  const RACE_PTS = [25, 20, 16, 13, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+    SPR_PTS = [12, 9, 7, 6, 5, 4, 3, 2, 1];
+  // Se l'API manda 0/null a tutti i piloti di una sessione conclusa (succede), i punti si ricavano dalla posizione.
+  function fixPoints(rows, scheme) {
+    if (rows.some((x) => +x.points > 0)) return rows;
+    for (const x of rows)
+      if (/^\d+$/.test(x.positionText))
+        x.points = String(scheme[+x.position - 1] || 0);
+    return rows;
+  }
+  // La classifica di una gara non ancora pubblicata arriva spesso vuota: riprova prima di arrendersi
+  async function clsRetry(id, old) {
+    for (let i = 0; i < 3; i++) {
+      try {
+        const c = await cls(id, old);
+        if (c.length) return c;
+      } catch {}
+      await sleep(1500 * (i + 1));
+    }
+    console.warn("⚠ classifica vuota o non disponibile per la sessione", id);
+    return [];
+  }
   const CL = new Map();
   async function cls(id, old) {
     if (CL.has(id)) return CL.get(id);
@@ -116,141 +139,11 @@
         (a.position ?? 1e3) - (b.position ?? 1e3) ||
         (b.total_laps || 0) - (a.total_laps || 0),
     );
-  async function build() {
-    const se = (await req("/seasons")).find((s) => +s.year === YEAR);
-    if (!se) throw new Error("Stagione " + YEAR + " non trovata");
-    const cat = (await req(`/categories?seasonUuid=${se.id}`)).find((c) =>
-      /^motogp/i.test(c.name),
-    );
-    const evs = (await req(`/events?seasonUuid=${se.id}`))
-      .filter((e) => !e.test)
-      .sort((a, b) => new Date(a.date_start) - new Date(b.date_start));
-    const races = [],
-      res = [],
-      qua = [],
-      spr = [],
-      drv = {},
-      snap = {};
-    await pool(evs, 4, async (e, i) => {
-      const sess = await req(
-        `/sessions?eventUuid=${e.id}&categoryUuid=${cat.id}`,
-      );
-      const q = (n) =>
-        sess.find(
-          (s) => (s.type === "Q" && +s.number === n) || s.type === "Q" + n,
-        );
-      const RAC = sess.find((s) => s.type === "RAC"),
-        SPR = sess.find((s) => s.type === "SPR");
-      const d = new Date(RAC?.date || e.date_end),
-        round = String(i + 1);
-      const old = Date.now() - new Date(e.date_end) > 864e5;
-      const race = {
-        season: String(YEAR),
-        round,
-        raceName: e.sponsored_name || e.name,
-        Circuit: {
-          circuitId: slug(e.circuit?.name),
-          circuitName: e.circuit?.name || "",
-          Location: {
-            locality: e.circuit?.place || "",
-            country: e.country?.name || e.circuit?.nation || "",
-            iso: (e.country?.iso || "").toLowerCase(),
-          },
-        },
-        date: d.toISOString().slice(0, 10),
-        time: RAC?.date ? d.toISOString().slice(11, 19) + "Z" : "12:00:00Z",
-      };
-      if (SPR) race.Sprint = { date: race.date };
-      races[i] = race;
-      if (new Date(e.date_end) > Date.now() - 36e5) return;
-      const [r, s, q1, q2] = await Promise.all(
-        [RAC, SPR, q(1), q(2)].map((x) =>
-          x ? cls(x.id, old).catch(() => []) : [],
-        ),
-      );
-      [r, s, q1, q2].flat().forEach((x) => {
-        const w = who(x);
-        if (w.Driver.driverId) drv[w.Driver.driverId] = w.Driver;
-      });
-      // qualifica: prima Q2 (i 12 migliori), poi gli esclusi dalla Q1 -> ordine di griglia
-      const t1 = {},
-        t2 = {},
-        pos = {},
-        Q = [];
-      q1.forEach((x) => (t1[who(x).Driver.driverId] = fix(x.best_lap?.time)));
-      q2.forEach((x) => (t2[who(x).Driver.driverId] = fix(x.best_lap?.time)));
-      [
-        ...order(q2),
-        ...order(q1).filter((x) => !(who(x).Driver.driverId in t2)),
-      ].forEach((x, n) => {
-        const w = who(x);
-        pos[w.Driver.driverId] = n + 1;
-        Q.push({
-          number: w.Driver.permanentNumber,
-          position: String(n + 1),
-          ...w,
-          Q1: t1[w.Driver.driverId] || "",
-          Q2: t2[w.Driver.driverId] || "",
-          Q3: "",
-        });
-      });
-      if (Q.length) qua[i] = { ...race, QualifyingResults: Q };
-      const mk = (rows, gp) => {
-        const rk = rows
-          .filter((x) => x.best_lap?.time)
-          .sort((a, b) => sec(a.best_lap.time) - sec(b.best_lap.time))
-          .map((x) => who(x).Driver.driverId);
-        return order(rows).map((x, n) => {
-          const w = who(x),
-            p = x.position,
-            ok = p != null;
-          const st = String(x.status || ""),
-            pt = ok
-              ? String(p)
-              : /DSQ/i.test(st)
-                ? "D"
-                : /DNS|ABS|NOT/i.test(st)
-                  ? "W"
-                  : "R";
-          const o = {
-            number: w.Driver.permanentNumber,
-            position: String(ok ? p : n + 1),
-            positionText: pt,
-            points: String(x.points ?? 0),
-            ...w,
-            grid: String(pos[w.Driver.driverId] ?? 0),
-            laps: String(x.total_laps ?? ""),
-            status: ok
-              ? "Finished"
-              : st && !/OUTSTND/i.test(st)
-                ? st
-                : "Ritirato",
-          };
-          const t = ok
-            ? +p === 1
-              ? fix(x.time)
-              : x.gap?.first
-                ? String(x.gap.first).replace(/^(?!\+)/, "+")
-                : ""
-            : "";
-          if (t) o.Time = { time: t };
-          if (x.best_lap?.time)
-            o.FastestLap = {
-              rank: String(rk.indexOf(w.Driver.driverId) + 1),
-              lap: String(x.best_lap.number ?? ""),
-              Time: { time: fix(x.best_lap.time) },
-            };
-          return o;
-        });
-      };
-      if (r.length) res[i] = { ...race, Results: mk(r) };
-      if (s.length) spr[i] = { ...race, SprintResults: mk(s) };
-    });
-    // classifiche cumulative dopo ogni gara (punti gara + sprint)
-    const D = {},
+  // classifiche cumulative dopo ogni gara (punti gara + sprint); res/spr indicizzati per gara (round-1)
+  function standingsFrom(races, res, spr) {
+    const snap = {},
+      D = {},
       T = {},
-      ds = {},
-      cs = {},
       last = {};
     const bump = (m, id, o, pts, p) => {
       const x = (m[id] ??= { ...o, points: 0, c: [0, 0, 0] });
@@ -268,7 +161,8 @@
     races.forEach((race, i) => {
       const R = res[i]?.Results || [],
         S = spr[i]?.SprintResults || [];
-      if (!R.length) return;
+      // anche una gara con solo la sprint conta (es. risultati della gara non ancora pubblicati)
+      if (!R.length && !S.length) return;
       const tp = {};
       [
         [R, 1],
@@ -323,6 +217,146 @@
       snap.driverStandings = snap["dstand_" + n];
       snap.constructorStandings = snap["cstand_" + n];
     });
+    return snap;
+  }
+  async function build() {
+    const se = (await req("/seasons")).find((s) => +s.year === YEAR);
+    if (!se) throw new Error("Stagione " + YEAR + " non trovata");
+    const cat = (await req(`/categories?seasonUuid=${se.id}`)).find((c) =>
+      /^motogp/i.test(c.name),
+    );
+    const evs = (await req(`/events?seasonUuid=${se.id}`))
+      .filter((e) => !e.test)
+      .sort((a, b) => new Date(a.date_start) - new Date(b.date_start));
+    const races = [],
+      res = [],
+      qua = [],
+      spr = [],
+      drv = {},
+      snap = {};
+    await pool(evs, 4, async (e, i) => {
+      const sess = await req(
+        `/sessions?eventUuid=${e.id}&categoryUuid=${cat.id}`,
+      );
+      const q = (n) =>
+        sess.find(
+          (s) => (s.type === "Q" && +s.number === n) || s.type === "Q" + n,
+        );
+      const RAC = sess.find((s) => s.type === "RAC"),
+        SPR = sess.find((s) => s.type === "SPR");
+      const d = new Date(RAC?.date || e.date_end),
+        round = String(i + 1);
+      const old = Date.now() - new Date(e.date_end) > 864e5;
+      const race = {
+        season: String(YEAR),
+        round,
+        raceName: e.sponsored_name || e.name,
+        Circuit: {
+          circuitId: slug(e.circuit?.name),
+          circuitName: e.circuit?.name || "",
+          Location: {
+            locality: e.circuit?.place || "",
+            country: e.country?.name || e.circuit?.nation || "",
+            iso: (e.country?.iso || "").toLowerCase(),
+          },
+        },
+        date: d.toISOString().slice(0, 10),
+        time: RAC?.date ? d.toISOString().slice(11, 19) + "Z" : "12:00:00Z",
+      };
+      if (SPR) race.Sprint = { date: race.date };
+      races[i] = race;
+      if (new Date(e.date_end) > Date.now() - 36e5) return;
+      const [r, s, q1, q2] = await Promise.all(
+        [RAC, SPR, q(1), q(2)].map((x, k) =>
+          x
+            ? k < 2
+              ? clsRetry(x.id, old)
+              : cls(x.id, old).catch(() => [])
+            : [],
+        ),
+      );
+      [r, s, q1, q2].flat().forEach((x) => {
+        const w = who(x);
+        if (w.Driver.driverId) drv[w.Driver.driverId] = w.Driver;
+      });
+      // qualifica: prima Q2 (i 12 migliori), poi gli esclusi dalla Q1 -> ordine di griglia
+      const t1 = {},
+        t2 = {},
+        pos = {},
+        Q = [];
+      q1.forEach((x) => (t1[who(x).Driver.driverId] = fix(x.best_lap?.time)));
+      q2.forEach((x) => (t2[who(x).Driver.driverId] = fix(x.best_lap?.time)));
+      [
+        ...order(q2),
+        ...order(q1).filter((x) => !(who(x).Driver.driverId in t2)),
+      ].forEach((x, n) => {
+        const w = who(x);
+        pos[w.Driver.driverId] = n + 1;
+        Q.push({
+          number: w.Driver.permanentNumber,
+          position: String(n + 1),
+          ...w,
+          Q1: t1[w.Driver.driverId] || "",
+          Q2: t2[w.Driver.driverId] || "",
+          Q3: "",
+        });
+      });
+      if (Q.length) qua[i] = { ...race, QualifyingResults: Q };
+      const mk = (rows, scheme) => {
+        const rk = rows
+          .filter((x) => x.best_lap?.time)
+          .sort((a, b) => sec(a.best_lap.time) - sec(b.best_lap.time))
+          .map((x) => who(x).Driver.driverId);
+        return fixPoints(
+          order(rows).map((x, n) => {
+            const w = who(x),
+              p = x.position,
+              ok = p != null;
+            const st = String(x.status || ""),
+              pt = ok
+                ? String(p)
+                : /DSQ/i.test(st)
+                  ? "D"
+                  : /DNS|ABS|NOT/i.test(st)
+                    ? "W"
+                    : "R";
+            const o = {
+              number: w.Driver.permanentNumber,
+              position: String(ok ? p : n + 1),
+              positionText: pt,
+              points: String(x.points ?? 0),
+              ...w,
+              grid: String(pos[w.Driver.driverId] ?? 0),
+              laps: String(x.total_laps ?? ""),
+              status: ok
+                ? "Finished"
+                : st && !/OUTSTND/i.test(st)
+                  ? st
+                  : "Ritirato",
+            };
+            const t = ok
+              ? +p === 1
+                ? fix(x.time)
+                : x.gap?.first
+                  ? String(x.gap.first).replace(/^(?!\+)/, "+")
+                  : ""
+              : "";
+            if (t) o.Time = { time: t };
+            if (x.best_lap?.time)
+              o.FastestLap = {
+                rank: String(rk.indexOf(w.Driver.driverId) + 1),
+                lap: String(x.best_lap.number ?? ""),
+                Time: { time: fix(x.best_lap.time) },
+              };
+            return o;
+          }),
+          scheme,
+        );
+      };
+      if (r.length) res[i] = { ...race, Results: mk(r, RACE_PTS) };
+      if (s.length) spr[i] = { ...race, SprintResults: mk(s, SPR_PTS) };
+    });
+    Object.assign(snap, standingsFrom(races, res, spr));
     const tb = (a) => ({ Races: a.filter(Boolean) });
     snap.races = { Races: races };
     snap.drivers = { Drivers: Object.values(drv) };
@@ -398,6 +432,10 @@
   }
   const MGP = {
     fetchLive,
+    fixPoints,
+    standingsFrom,
+    RACE_PTS,
+    SPR_PTS,
     FILE,
     load,
     CORE,

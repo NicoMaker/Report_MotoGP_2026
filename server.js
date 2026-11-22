@@ -36,9 +36,28 @@ async function update() {
     await save(k);
   }
   try {
-    const done = JSON.parse(fs.readFileSync(file("results"), "utf8")).Races;
-    for (const r of done)
-      for (const p of ["dstand", "cstand"]) await save(p + "_" + r.round);
+    const rd = (k) => JSON.parse(fs.readFileSync(file(k), "utf8")).Races;
+    // gare con risultati della gara e/o della sprint (una gara con la sola sprint conta comunque)
+    const rounds = [
+      ...new Set([...rd("results"), ...rd("sprint")].map((r) => r.round)),
+    ].sort((a, b) => a - b);
+    for (const n of rounds)
+      for (const p of ["dstand", "cstand"]) await save(p + "_" + n);
+    // avviso se una gara già finita non ha ancora i risultati nell'API
+    const got = new Set(rd("results").map((r) => r.round));
+    for (const r of rd("races"))
+      if (
+        !got.has(r.round) &&
+        new Date(r.date + "T" + (r.time || "23:59:59Z")).getTime() <
+          Date.now() - 3 * 36e5
+      )
+        console.log(
+          "⚠ gara " +
+            r.round +
+            " (" +
+            r.raceName +
+            ") senza risultati nell'API: i punti non sono completi",
+        );
   } catch (e) {
     console.log("Errore classifiche:", e.message);
   }

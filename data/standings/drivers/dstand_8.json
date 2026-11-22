@@ -7,33 +7,7 @@
         {
           "position": "1",
           "positionText": "1",
-          "points": "167",
-          "wins": "4",
-          "Driver": {
-            "driverId": "marco_bezzecchi",
-            "permanentNumber": "72",
-            "code": "BEZ",
-            "url": "https://en.wikipedia.org/wiki/Marco_Bezzecchi",
-            "givenName": "Marco",
-            "familyName": "Bezzecchi",
-            "nationality": "Italy",
-            "iso": "it"
-          },
-          "Constructors": [
-            {
-              "constructorId": "aprilia_racing",
-              "name": "Aprilia Racing",
-              "nationality": "",
-              "color": "",
-              "logo": "",
-              "make": "Aprilia"
-            }
-          ]
-        },
-        {
-          "position": "2",
-          "positionText": "2",
-          "points": "160",
+          "points": "176",
           "wins": "1",
           "Driver": {
             "driverId": "jorge_martin",
@@ -57,9 +31,35 @@
           ]
         },
         {
+          "position": "2",
+          "positionText": "2",
+          "points": "171",
+          "wins": "4",
+          "Driver": {
+            "driverId": "marco_bezzecchi",
+            "permanentNumber": "72",
+            "code": "BEZ",
+            "url": "https://en.wikipedia.org/wiki/Marco_Bezzecchi",
+            "givenName": "Marco",
+            "familyName": "Bezzecchi",
+            "nationality": "Italy",
+            "iso": "it"
+          },
+          "Constructors": [
+            {
+              "constructorId": "aprilia_racing",
+              "name": "Aprilia Racing",
+              "nationality": "",
+              "color": "",
+              "logo": "",
+              "make": "Aprilia"
+            }
+          ]
+        },
+        {
           "position": "3",
           "positionText": "3",
-          "points": "132",
+          "points": "157",
           "wins": "1",
           "Driver": {
             "driverId": "pedro_acosta",
@@ -85,7 +85,7 @@
         {
           "position": "4",
           "positionText": "4",
-          "points": "113",
+          "points": "126",
           "wins": "0",
           "Driver": {
             "driverId": "fabio_di_giannantonio",
@@ -111,6 +111,32 @@
         {
           "position": "5",
           "positionText": "5",
+          "points": "113",
+          "wins": "0",
+          "Driver": {
+            "driverId": "raul_fernandez",
+            "permanentNumber": "25",
+            "code": "FER",
+            "url": "https://en.wikipedia.org/wiki/Raul_Fernandez",
+            "givenName": "Raul",
+            "familyName": "Fernandez",
+            "nationality": "Spain",
+            "iso": "es"
+          },
+          "Constructors": [
+            {
+              "constructorId": "superfile_trackhouse_motogp_team",
+              "name": "SuperFile Trackhouse MotoGP Team",
+              "nationality": "",
+              "color": "",
+              "logo": "",
+              "make": "Aprilia"
+            }
+          ]
+        },
+        {
+          "position": "6",
+          "positionText": "6",
           "points": "108",
           "wins": "1",
           "Driver": {
@@ -135,9 +161,9 @@
           ]
         },
         {
-          "position": "6",
-          "positionText": "6",
-          "points": "97",
+          "position": "7",
+          "positionText": "7",
+          "points": "102",
           "wins": "0",
           "Driver": {
             "driverId": "ai_ogura",
@@ -161,35 +187,9 @@
           ]
         },
         {
-          "position": "7",
-          "positionText": "7",
-          "points": "93",
-          "wins": "0",
-          "Driver": {
-            "driverId": "raul_fernandez",
-            "permanentNumber": "25",
-            "code": "FER",
-            "url": "https://en.wikipedia.org/wiki/Raul_Fernandez",
-            "givenName": "Raul",
-            "familyName": "Fernandez",
-            "nationality": "Spain",
-            "iso": "es"
-          },
-          "Constructors": [
-            {
-              "constructorId": "superfile_trackhouse_motogp_team",
-              "name": "SuperFile Trackhouse MotoGP Team",
-              "nationality": "",
-              "color": "",
-              "logo": "",
-              "make": "Aprilia"
-            }
-          ]
-        },
-        {
           "position": "8",
           "positionText": "8",
-          "points": "83",
+          "points": "89",
           "wins": "0",
           "Driver": {
             "driverId": "francesco_bagnaia",
@@ -241,6 +241,58 @@
         {
           "position": "10",
           "positionText": "10",
+          "points": "54",
+          "wins": "0",
+          "Driver": {
+            "driverId": "luca_marini",
+            "permanentNumber": "10",
+            "code": "MAR",
+            "url": "https://en.wikipedia.org/wiki/Luca_Marini",
+            "givenName": "Luca",
+            "familyName": "Marini",
+            "nationality": "Italy",
+            "iso": "it"
+          },
+          "Constructors": [
+            {
+              "constructorId": "honda_hrc_castrol",
+              "name": "Honda HRC Castrol",
+              "nationality": "",
+              "color": "",
+              "logo": "",
+              "make": "Honda"
+            }
+          ]
+        },
+        {
+          "position": "11",
+          "positionText": "11",
+          "points": "52",
+          "wins": "0",
+          "Driver": {
+            "driverId": "fermin_aldeguer",
+            "permanentNumber": "54",
+            "code": "ALD",
+            "url": "https://en.wikipedia.org/wiki/Fermin_Aldeguer",
+            "givenName": "Fermin",
+            "familyName": "Aldeguer",
+            "nationality": "Spain",
+            "iso": "es"
+          },
+          "Constructors": [
+            {
+              "constructorId": "bk8_gresini_racing_motogp",
+              "name": "BK8 Gresini Racing MotoGP",
+              "nationality": "",
+              "color": "",
+              "logo": "",
+              "make": "Ducati"
+            }
+          ]
+        },
+        {
+          "position": "12",
+          "positionText": "12",
           "points": "48",
           "wins": "0",
           "Driver": {
@@ -265,24 +317,24 @@
           ]
         },
         {
-          "position": "11",
-          "positionText": "11",
-          "points": "47",
+          "position": "13",
+          "positionText": "13",
+          "points": "45",
           "wins": "0",
           "Driver": {
-            "driverId": "luca_marini",
-            "permanentNumber": "10",
-            "code": "MAR",
-            "url": "https://en.wikipedia.org/wiki/Luca_Marini",
-            "givenName": "Luca",
-            "familyName": "Marini",
-            "nationality": "Italy",
-            "iso": "it"
+            "driverId": "johann_zarco",
+            "permanentNumber": "5",
+            "code": "ZAR",
+            "url": "https://en.wikipedia.org/wiki/Johann_Zarco",
+            "givenName": "Johann",
+            "familyName": "Zarco",
+            "nationality": "France",
+            "iso": "fr"
           },
           "Constructors": [
             {
-              "constructorId": "honda_hrc_castrol",
-              "name": "Honda HRC Castrol",
+              "constructorId": "castrol_honda_lcr",
+              "name": "Castrol Honda LCR",
               "nationality": "",
               "color": "",
               "logo": "",
@@ -291,61 +343,9 @@
           ]
         },
         {
-          "position": "12",
-          "positionText": "12",
-          "points": "44",
-          "wins": "0",
-          "Driver": {
-            "driverId": "fermin_aldeguer",
-            "permanentNumber": "54",
-            "code": "ALD",
-            "url": "https://en.wikipedia.org/wiki/Fermin_Aldeguer",
-            "givenName": "Fermin",
-            "familyName": "Aldeguer",
-            "nationality": "Spain",
-            "iso": "es"
-          },
-          "Constructors": [
-            {
-              "constructorId": "bk8_gresini_racing_motogp",
-              "name": "BK8 Gresini Racing MotoGP",
-              "nationality": "",
-              "color": "",
-              "logo": "",
-              "make": "Ducati"
-            }
-          ]
-        },
-        {
-          "position": "13",
-          "positionText": "13",
-          "points": "39",
-          "wins": "0",
-          "Driver": {
-            "driverId": "brad_binder",
-            "permanentNumber": "33",
-            "code": "BIN",
-            "url": "https://en.wikipedia.org/wiki/Brad_Binder",
-            "givenName": "Brad",
-            "familyName": "Binder",
-            "nationality": "South Africa",
-            "iso": "za"
-          },
-          "Constructors": [
-            {
-              "constructorId": "red_bull_ktm_factory_racing",
-              "name": "Red Bull KTM Factory Racing",
-              "nationality": "",
-              "color": "",
-              "logo": "",
-              "make": "KTM"
-            }
-          ]
-        },
-        {
           "position": "14",
           "positionText": "14",
-          "points": "34",
+          "points": "44",
           "wins": "0",
           "Driver": {
             "driverId": "franco_morbidelli",
@@ -371,33 +371,33 @@
         {
           "position": "15",
           "positionText": "15",
-          "points": "34",
+          "points": "39",
           "wins": "0",
           "Driver": {
-            "driverId": "johann_zarco",
-            "permanentNumber": "5",
-            "code": "ZAR",
-            "url": "https://en.wikipedia.org/wiki/Johann_Zarco",
-            "givenName": "Johann",
-            "familyName": "Zarco",
-            "nationality": "France",
-            "iso": "fr"
+            "driverId": "brad_binder",
+            "permanentNumber": "33",
+            "code": "BIN",
+            "url": "https://en.wikipedia.org/wiki/Brad_Binder",
+            "givenName": "Brad",
+            "familyName": "Binder",
+            "nationality": "South Africa",
+            "iso": "za"
           },
           "Constructors": [
             {
-              "constructorId": "castrol_honda_lcr",
-              "name": "Castrol Honda LCR",
+              "constructorId": "red_bull_ktm_factory_racing",
+              "name": "Red Bull KTM Factory Racing",
               "nationality": "",
               "color": "",
               "logo": "",
-              "make": "Honda"
+              "make": "KTM"
             }
           ]
         },
         {
           "position": "16",
           "positionText": "16",
-          "points": "29",
+          "points": "31",
           "wins": "0",
           "Driver": {
             "driverId": "diogo_moreira",
@@ -423,7 +423,7 @@
         {
           "position": "17",
           "positionText": "17",
-          "points": "26",
+          "points": "29",
           "wins": "0",
           "Driver": {
             "driverId": "fabio_quartararo",
@@ -449,7 +449,7 @@
         {
           "position": "18",
           "positionText": "18",
-          "points": "12",
+          "points": "21",
           "wins": "0",
           "Driver": {
             "driverId": "joan_mir",
@@ -579,7 +579,7 @@
         {
           "position": "23",
           "positionText": "23",
-          "points": "1",
+          "points": "2",
           "wins": "0",
           "Driver": {
             "driverId": "maverick_vinales",

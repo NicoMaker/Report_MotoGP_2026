@@ -7,33 +7,7 @@
         {
           "position": "1",
           "positionText": "1",
-          "points": "160",
-          "wins": "4",
-          "Driver": {
-            "driverId": "marco_bezzecchi",
-            "permanentNumber": "72",
-            "code": "BEZ",
-            "url": "https://en.wikipedia.org/wiki/Marco_Bezzecchi",
-            "givenName": "Marco",
-            "familyName": "Bezzecchi",
-            "nationality": "Italy",
-            "iso": "it"
-          },
-          "Constructors": [
-            {
-              "constructorId": "aprilia_racing",
-              "name": "Aprilia Racing",
-              "nationality": "",
-              "color": "",
-              "logo": "",
-              "make": "Aprilia"
-            }
-          ]
-        },
-        {
-          "position": "2",
-          "positionText": "2",
-          "points": "156",
+          "points": "172",
           "wins": "1",
           "Driver": {
             "driverId": "jorge_martin",
@@ -57,35 +31,35 @@
           ]
         },
         {
-          "position": "3",
-          "positionText": "3",
-          "points": "109",
-          "wins": "0",
+          "position": "2",
+          "positionText": "2",
+          "points": "164",
+          "wins": "4",
           "Driver": {
-            "driverId": "fabio_di_giannantonio",
-            "permanentNumber": "49",
-            "code": "DIG",
-            "url": "https://en.wikipedia.org/wiki/Fabio_Di_Giannantonio",
-            "givenName": "Fabio",
-            "familyName": "Di Giannantonio",
+            "driverId": "marco_bezzecchi",
+            "permanentNumber": "72",
+            "code": "BEZ",
+            "url": "https://en.wikipedia.org/wiki/Marco_Bezzecchi",
+            "givenName": "Marco",
+            "familyName": "Bezzecchi",
             "nationality": "Italy",
             "iso": "it"
           },
           "Constructors": [
             {
-              "constructorId": "pertamina_enduro_vr46_racing_team",
-              "name": "Pertamina Enduro VR46 Racing Team",
+              "constructorId": "aprilia_racing",
+              "name": "Aprilia Racing",
               "nationality": "",
               "color": "",
               "logo": "",
-              "make": "Ducati"
+              "make": "Aprilia"
             }
           ]
         },
         {
-          "position": "4",
-          "positionText": "4",
-          "points": "103",
+          "position": "3",
+          "positionText": "3",
+          "points": "128",
           "wins": "1",
           "Driver": {
             "driverId": "pedro_acosta",
@@ -109,9 +83,35 @@
           ]
         },
         {
+          "position": "4",
+          "positionText": "4",
+          "points": "122",
+          "wins": "0",
+          "Driver": {
+            "driverId": "fabio_di_giannantonio",
+            "permanentNumber": "49",
+            "code": "DIG",
+            "url": "https://en.wikipedia.org/wiki/Fabio_Di_Giannantonio",
+            "givenName": "Fabio",
+            "familyName": "Di Giannantonio",
+            "nationality": "Italy",
+            "iso": "it"
+          },
+          "Constructors": [
+            {
+              "constructorId": "pertamina_enduro_vr46_racing_team",
+              "name": "Pertamina Enduro VR46 Racing Team",
+              "nationality": "",
+              "color": "",
+              "logo": "",
+              "make": "Ducati"
+            }
+          ]
+        },
+        {
           "position": "5",
           "positionText": "5",
-          "points": "87",
+          "points": "107",
           "wins": "0",
           "Driver": {
             "driverId": "raul_fernandez",
@@ -137,7 +137,7 @@
         {
           "position": "6",
           "positionText": "6",
-          "points": "84",
+          "points": "89",
           "wins": "0",
           "Driver": {
             "driverId": "ai_ogura",
@@ -163,6 +163,32 @@
         {
           "position": "7",
           "positionText": "7",
+          "points": "72",
+          "wins": "0",
+          "Driver": {
+            "driverId": "francesco_bagnaia",
+            "permanentNumber": "63",
+            "code": "BAG",
+            "url": "https://en.wikipedia.org/wiki/Francesco_Bagnaia",
+            "givenName": "Francesco",
+            "familyName": "Bagnaia",
+            "nationality": "Italy",
+            "iso": "it"
+          },
+          "Constructors": [
+            {
+              "constructorId": "ducati_lenovo_team",
+              "name": "Ducati Lenovo Team",
+              "nationality": "",
+              "color": "",
+              "logo": "",
+              "make": "Ducati"
+            }
+          ]
+        },
+        {
+          "position": "8",
+          "positionText": "8",
           "points": "71",
           "wins": "0",
           "Driver": {
@@ -187,8 +213,8 @@
           ]
         },
         {
-          "position": "8",
-          "positionText": "8",
+          "position": "9",
+          "positionText": "9",
           "points": "67",
           "wins": "1",
           "Driver": {
@@ -213,61 +239,9 @@
           ]
         },
         {
-          "position": "9",
-          "positionText": "9",
-          "points": "66",
-          "wins": "0",
-          "Driver": {
-            "driverId": "francesco_bagnaia",
-            "permanentNumber": "63",
-            "code": "BAG",
-            "url": "https://en.wikipedia.org/wiki/Francesco_Bagnaia",
-            "givenName": "Francesco",
-            "familyName": "Bagnaia",
-            "nationality": "Italy",
-            "iso": "it"
-          },
-          "Constructors": [
-            {
-              "constructorId": "ducati_lenovo_team",
-              "name": "Ducati Lenovo Team",
-              "nationality": "",
-              "color": "",
-              "logo": "",
-              "make": "Ducati"
-            }
-          ]
-        },
-        {
           "position": "10",
           "positionText": "10",
-          "points": "39",
-          "wins": "0",
-          "Driver": {
-            "driverId": "enea_bastianini",
-            "permanentNumber": "23",
-            "code": "BAS",
-            "url": "https://en.wikipedia.org/wiki/Enea_Bastianini",
-            "givenName": "Enea",
-            "familyName": "Bastianini",
-            "nationality": "Italy",
-            "iso": "it"
-          },
-          "Constructors": [
-            {
-              "constructorId": "red_bull_ktm_tech3",
-              "name": "Red Bull KTM Tech3",
-              "nationality": "",
-              "color": "",
-              "logo": "",
-              "make": "KTM"
-            }
-          ]
-        },
-        {
-          "position": "11",
-          "positionText": "11",
-          "points": "39",
+          "points": "47",
           "wins": "0",
           "Driver": {
             "driverId": "fermin_aldeguer",
@@ -291,9 +265,35 @@
           ]
         },
         {
+          "position": "11",
+          "positionText": "11",
+          "points": "45",
+          "wins": "0",
+          "Driver": {
+            "driverId": "johann_zarco",
+            "permanentNumber": "5",
+            "code": "ZAR",
+            "url": "https://en.wikipedia.org/wiki/Johann_Zarco",
+            "givenName": "Johann",
+            "familyName": "Zarco",
+            "nationality": "France",
+            "iso": "fr"
+          },
+          "Constructors": [
+            {
+              "constructorId": "castrol_honda_lcr",
+              "name": "Castrol Honda LCR",
+              "nationality": "",
+              "color": "",
+              "logo": "",
+              "make": "Honda"
+            }
+          ]
+        },
+        {
           "position": "12",
           "positionText": "12",
-          "points": "36",
+          "points": "43",
           "wins": "0",
           "Driver": {
             "driverId": "luca_marini",
@@ -319,32 +319,58 @@
         {
           "position": "13",
           "positionText": "13",
-          "points": "34",
+          "points": "42",
           "wins": "0",
           "Driver": {
-            "driverId": "johann_zarco",
-            "permanentNumber": "5",
-            "code": "ZAR",
-            "url": "https://en.wikipedia.org/wiki/Johann_Zarco",
-            "givenName": "Johann",
-            "familyName": "Zarco",
-            "nationality": "France",
-            "iso": "fr"
+            "driverId": "franco_morbidelli",
+            "permanentNumber": "21",
+            "code": "MOR",
+            "url": "https://en.wikipedia.org/wiki/Franco_Morbidelli",
+            "givenName": "Franco",
+            "familyName": "Morbidelli",
+            "nationality": "Italy",
+            "iso": "it"
           },
           "Constructors": [
             {
-              "constructorId": "castrol_honda_lcr",
-              "name": "Castrol Honda LCR",
+              "constructorId": "pertamina_enduro_vr46_racing_team",
+              "name": "Pertamina Enduro VR46 Racing Team",
               "nationality": "",
               "color": "",
               "logo": "",
-              "make": "Honda"
+              "make": "Ducati"
             }
           ]
         },
         {
           "position": "14",
           "positionText": "14",
+          "points": "39",
+          "wins": "0",
+          "Driver": {
+            "driverId": "enea_bastianini",
+            "permanentNumber": "23",
+            "code": "BAS",
+            "url": "https://en.wikipedia.org/wiki/Enea_Bastianini",
+            "givenName": "Enea",
+            "familyName": "Bastianini",
+            "nationality": "Italy",
+            "iso": "it"
+          },
+          "Constructors": [
+            {
+              "constructorId": "red_bull_ktm_tech3",
+              "name": "Red Bull KTM Tech3",
+              "nationality": "",
+              "color": "",
+              "logo": "",
+              "make": "KTM"
+            }
+          ]
+        },
+        {
+          "position": "15",
+          "positionText": "15",
           "points": "33",
           "wins": "0",
           "Driver": {
@@ -369,35 +395,9 @@
           ]
         },
         {
-          "position": "15",
-          "positionText": "15",
-          "points": "32",
-          "wins": "0",
-          "Driver": {
-            "driverId": "franco_morbidelli",
-            "permanentNumber": "21",
-            "code": "MOR",
-            "url": "https://en.wikipedia.org/wiki/Franco_Morbidelli",
-            "givenName": "Franco",
-            "familyName": "Morbidelli",
-            "nationality": "Italy",
-            "iso": "it"
-          },
-          "Constructors": [
-            {
-              "constructorId": "pertamina_enduro_vr46_racing_team",
-              "name": "Pertamina Enduro VR46 Racing Team",
-              "nationality": "",
-              "color": "",
-              "logo": "",
-              "make": "Ducati"
-            }
-          ]
-        },
-        {
           "position": "16",
           "positionText": "16",
-          "points": "26",
+          "points": "29",
           "wins": "0",
           "Driver": {
             "driverId": "fabio_quartararo",
@@ -423,33 +423,7 @@
         {
           "position": "17",
           "positionText": "17",
-          "points": "16",
-          "wins": "0",
-          "Driver": {
-            "driverId": "diogo_moreira",
-            "permanentNumber": "11",
-            "code": "MOR",
-            "url": "https://en.wikipedia.org/wiki/Diogo_Moreira",
-            "givenName": "Diogo",
-            "familyName": "Moreira",
-            "nationality": "Brazil",
-            "iso": "br"
-          },
-          "Constructors": [
-            {
-              "constructorId": "pro_honda_lcr",
-              "name": "Pro Honda LCR",
-              "nationality": "",
-              "color": "",
-              "logo": "",
-              "make": "Honda"
-            }
-          ]
-        },
-        {
-          "position": "18",
-          "positionText": "18",
-          "points": "12",
+          "points": "21",
           "wins": "0",
           "Driver": {
             "driverId": "joan_mir",
@@ -465,6 +439,32 @@
             {
               "constructorId": "honda_hrc_castrol",
               "name": "Honda HRC Castrol",
+              "nationality": "",
+              "color": "",
+              "logo": "",
+              "make": "Honda"
+            }
+          ]
+        },
+        {
+          "position": "18",
+          "positionText": "18",
+          "points": "18",
+          "wins": "0",
+          "Driver": {
+            "driverId": "diogo_moreira",
+            "permanentNumber": "11",
+            "code": "MOR",
+            "url": "https://en.wikipedia.org/wiki/Diogo_Moreira",
+            "givenName": "Diogo",
+            "familyName": "Moreira",
+            "nationality": "Brazil",
+            "iso": "br"
+          },
+          "Constructors": [
+            {
+              "constructorId": "pro_honda_lcr",
+              "name": "Pro Honda LCR",
               "nationality": "",
               "color": "",
               "logo": "",
@@ -553,7 +553,7 @@
         {
           "position": "22",
           "positionText": "22",
-          "points": "0",
+          "points": "1",
           "wins": "0",
           "Driver": {
             "driverId": "maverick_vinales",

@@ -7,7 +7,7 @@
         {
           "position": "1",
           "positionText": "1",
-          "points": "256",
+          "points": "276",
           "wins": "4",
           "Constructor": {
             "constructorId": "aprilia_racing",
@@ -21,7 +21,7 @@
         {
           "position": "2",
           "positionText": "2",
-          "points": "137",
+          "points": "162",
           "wins": "0",
           "Constructor": {
             "constructorId": "trackhouse_motogp_team",
@@ -35,21 +35,7 @@
         {
           "position": "3",
           "positionText": "3",
-          "points": "121",
-          "wins": "0",
-          "Constructor": {
-            "constructorId": "pertamina_enduro_vr46_racing_team",
-            "name": "Pertamina Enduro VR46 Racing Team",
-            "nationality": "",
-            "color": "",
-            "logo": "",
-            "make": "Ducati"
-          }
-        },
-        {
-          "position": "4",
-          "positionText": "4",
-          "points": "120",
+          "points": "145",
           "wins": "1",
           "Constructor": {
             "constructorId": "red_bull_ktm_factory_racing",
@@ -61,9 +47,23 @@
           }
         },
         {
+          "position": "4",
+          "positionText": "4",
+          "points": "144",
+          "wins": "0",
+          "Constructor": {
+            "constructorId": "pertamina_enduro_vr46_racing_team",
+            "name": "Pertamina Enduro VR46 Racing Team",
+            "nationality": "",
+            "color": "",
+            "logo": "",
+            "make": "Ducati"
+          }
+        },
+        {
           "position": "5",
           "positionText": "5",
-          "points": "104",
+          "points": "110",
           "wins": "0",
           "Constructor": {
             "constructorId": "ducati_lenovo_team",
@@ -77,7 +77,7 @@
         {
           "position": "6",
           "positionText": "6",
-          "points": "94",
+          "points": "102",
           "wins": "1",
           "Constructor": {
             "constructorId": "bk8_gresini_racing_motogp",
@@ -91,7 +91,7 @@
         {
           "position": "7",
           "positionText": "7",
-          "points": "41",
+          "points": "57",
           "wins": "0",
           "Constructor": {
             "constructorId": "honda_hrc_castrol",
@@ -105,21 +105,7 @@
         {
           "position": "8",
           "positionText": "8",
-          "points": "39",
-          "wins": "0",
-          "Constructor": {
-            "constructorId": "red_bull_ktm_tech3",
-            "name": "Red Bull KTM Tech3",
-            "nationality": "",
-            "color": "",
-            "logo": "",
-            "make": "KTM"
-          }
-        },
-        {
-          "position": "9",
-          "positionText": "9",
-          "points": "34",
+          "points": "45",
           "wins": "0",
           "Constructor": {
             "constructorId": "castrol_honda_lcr",
@@ -131,9 +117,23 @@
           }
         },
         {
+          "position": "9",
+          "positionText": "9",
+          "points": "40",
+          "wins": "0",
+          "Constructor": {
+            "constructorId": "red_bull_ktm_tech3",
+            "name": "Red Bull KTM Tech3",
+            "nationality": "",
+            "color": "",
+            "logo": "",
+            "make": "KTM"
+          }
+        },
+        {
           "position": "10",
           "positionText": "10",
-          "points": "33",
+          "points": "36",
           "wins": "0",
           "Constructor": {
             "constructorId": "monster_energy_yamaha_motogp_team",
@@ -147,7 +147,7 @@
         {
           "position": "11",
           "positionText": "11",
-          "points": "10",
+          "points": "12",
           "wins": "0",
           "Constructor": {
             "constructorId": "pro_honda_lcr",
