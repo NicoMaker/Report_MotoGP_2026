@@ -725,3 +725,233 @@ header {
 .av .ti img {
   background: #fff;
 }
+
+/* Accessibilità: focus visibile da tastiera e colori nativi coerenti col tema */
+:root {
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* Banner "Campione / Titolo matematico": bordo oro ben visibile e testo leggibile in entrambi i temi */
+.champ {
+  border: 2px solid #f5c518;
+  box-shadow: 0 10px 40px #f5c51833;
+  background:
+    linear-gradient(110deg, #ffd23f40, #e1060026 60%, transparent), var(--card);
+}
+.champ small {
+  color: #ffd23f;
+  font-size: 13px;
+}
+.champ b {
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+.champ span:last-child {
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
+  font-size: 14px;
+}
+:root[data-theme="light"] .champ small {
+  color: #8a5a00;
+}
+:root[data-theme="light"] .champ {
+  background:
+    linear-gradient(110deg, #ffd23f66, #e1060018 60%, transparent), #fff;
+  border-color: #d19a00;
+}
+
+/* Righe pilota dentro le card squadra: badge posizione a larghezza fissa (1° con medaglia, 4° semplice),
+   così avatar, nome e punti restano allineati su tutte le righe */
+.tcd .rk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  min-width: 64px;
+  white-space: nowrap;
+}
+.tcd .rk .mdl {
+  width: 14px;
+  height: auto;
+  flex: none;
+}
+
+/* ===== Rifinitura finale: dettagli moderni comuni ===== */
+::selection {
+  background: color-mix(in srgb, var(--red) 70%, transparent);
+  color: #fff;
+}
+html {
+  scrollbar-color: color-mix(in srgb, var(--mut) 45%, transparent) transparent;
+  scrollbar-width: thin;
+}
+.logo b {
+  color: color-mix(in srgb, var(--red) 80%, #fff);
+}
+:root[data-theme="light"] .logo b {
+  color: var(--red);
+}
+header button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  font-size: 18px;
+  line-height: 1;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+}
+header button:hover {
+  transform: translateY(-1px);
+  border-color: var(--red);
+}
+header button:active {
+  transform: scale(0.94);
+}
+table,
+.tl,
+.stats,
+.pc,
+.cd {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app > * {
+    animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  #app > *:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  #app > *:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  #app > *:nth-child(n + 4) {
+    animation-delay: 0.15s;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+@media (pointer: coarse) {
+  nav a,
+  .chip {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Tessere statistiche: riempiono sempre la riga (niente tessere orfane), numeri più leggibili */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.stats > div {
+  flex: 1 1 128px;
+  min-width: 0;
+}
+.stats b {
+  color: color-mix(in srgb, var(--red) 82%, #fff);
+  white-space: nowrap;
+}
+:root[data-theme="light"] .stats b {
+  color: var(--red);
+}
+.stats small,
+.stats span {
+  text-wrap: balance;
+}
+
+/* Podio nelle card gara: foto del pilota anche per 2° e 3° */
+.mp > span {
+  min-width: 0;
+  gap: 8px;
+  padding: 5px 8px;
+}
+.mp .av {
+  flex: none;
+}
+.mp .av .ph {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--tc);
+  font-size: 10px;
+}
+.mp .av .fl {
+  width: 16px;
+  height: 11px;
+  left: -4px;
+  bottom: -2px;
+}
+.mp .av .ti {
+  --s: 16px;
+  right: -5px;
+  bottom: -3px;
+}
+.mp .mn {
+  font-style: normal;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp {
+  flex-direction: column;
+  gap: 6px;
+}
+.mp > span {
+  flex: none;
+  width: 100%;
+}
+.mp .av i.ph {
+  font:
+    800 10px/1 "Inter",
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.mp .mn {
+  font-size: 14px;
+}
+
+/* 2°/3° nelle card gara: nome pilota + squadra con logo */
+.mp .mx {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.mp .mn {
+  font-size: 14px;
+}
+.mp .mt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--fg) 70%, transparent);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mp .mt .ti {
+  flex: none;
+}
