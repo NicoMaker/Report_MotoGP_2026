@@ -4,7 +4,7 @@ Dati: API ufficiale MotoGP (calendario, risultati, qualifica, sprint, classifich
 
 ## Avvio (consigliato: salvataggio automatico)
 
-    npm start               # (= node server.js) sito su http://localhost:3000, JSON salvati in data/ e aggiornati ogni 15 min
+    node server.js          # sito su http://localhost:3000, JSON salvati in data/ e aggiornati ogni 15 min
     REFRESH_MIN=5 node server.js   # cambia la frequenza
 
 Richiede Node 18+, nessuna dipendenza da installare. Aggiornamento manuale: http://localhost:3000/api/refresh
@@ -15,7 +15,7 @@ Apri index.html: i dati arrivano direttamente dall'API e restano in cache nel br
 
 ## Struttura
 
-    index.html · css/style.css · css/intro.css · server.js · package.json
+    index.html · css/style.css · css/intro.css · css/modern.css · css/mobile.css · server.js · package.json
     js/            api.js (API+cache) · utils.js (bandiere) · data.js · router.js · intro.js
     js/components/ ui · calendar · standings · driver · race · search
     img/flags/     bandiere SVG locali (nazioni e nazionalità)
